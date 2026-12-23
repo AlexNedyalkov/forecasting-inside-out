@@ -1,2 +1,49 @@
-# forecasting-inside-out
-Runnable notebooks behind the Forecasting Inside Out newsletter: small, laptop-scale tests of time series foundation models on real data.
+# Forecasting Inside Out: Notebooks
+
+Runnable notebooks behind the [Forecasting Inside Out](https://forecastinginsideout.substack.com) newsletter. Each one takes a new paper or model in time series forecasting, explains the mechanism, rebuilds a small version, and tests it on real data on a laptop CPU.
+
+These are small-scale tests, not reproductions. Each notebook says what it changes from the paper and ends with a "What this run found" section that compares its results with the paper's own numbers, including where they don't match.
+
+## Notebooks
+
+| Notebook | Paper or model | Post |
+|---|---|---|
+| [Zero-shot forecasting by simulation alone](notebooks/2026-01/01_sarsim0_zero_shot_by_simulation.ipynb) | [arXiv 2601.00970](https://arxiv.org/abs/2601.00970) | January 2026 |
+| [Diversified inference scaling](notebooks/2026-01/02_diversified_inference_scaling.ipynb) | [arXiv 2601.17376](https://arxiv.org/abs/2601.17376) | January 2026 |
+| [Electricity prices: hybrid, online learning and BOA](notebooks/2026-01/03_epf_hybrid_online_boa.ipynb) | [arXiv 2601.02856](https://arxiv.org/abs/2601.02856) | January 2026 |
+| [Chronos-3 from the inside out](notebooks/chronos-3/chronos3_from_the_inside_out.ipynb) | [amazon/chronos-3-base](https://huggingface.co/amazon/chronos-3-base) | [Medium deep dive](https://medium.com/@alexnedyalkov/chronos-3-from-the-inside-out-how-a-sentence-steers-a-forecaster-211ea554df65) |
+| [Statement order test](notebooks/chronos-3/tests/statement_order_test.py) | Chronos-3 text input | Same article, "Does more text hurt?" |
+
+## How to Run
+
+```bash
+git clone https://github.com/AlexNedyalkov/forecasting-inside-out.git
+cd forecasting-inside-out
+python3.12 -m venv .venv          # Python 3.12 (on Windows: py -3.12 -m venv .venv)
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python data/download.py
+jupyter lab
+```
+
+The first run of a notebook also downloads the model weights from Hugging Face (Chronos-2 is about 500 MB). On Windows, statistical baselines run with `n_jobs=1`, which the notebooks already set.
+
+The statement order test runs from the repository root:
+
+```bash
+python notebooks/chronos-3/tests/statement_order_test.py            # all versions
+python notebooks/chronos-3/tests/statement_order_test.py --example  # the series shown in the article
+```
+
+## Data
+
+No data is stored in this repository. `data/download.py` fetches it from the original publishers:
+
+- **German day-ahead electricity prices, 2012–2017**, with the load and wind + solar forecasts: Lago, Marcjasz, De Schutter & Weron (2021), *Open-access benchmark dataset for day-ahead electricity prices*, [doi:10.5281/zenodo.4624805](https://doi.org/10.5281/zenodo.4624805).
+- **M4 hourly**, the 414 hourly series of the M4 competition, from Amazon's [Chronos datasets](https://huggingface.co/datasets/autogluon/chronos_datasets) on Hugging Face.
+
+## License
+
+Code: MIT (see [LICENSE](LICENSE)). The datasets and model weights keep their own licenses.
+
+Alex Nedyalkov · [Substack](https://forecastinginsideout.substack.com) · [Medium](https://medium.com/@alexnedyalkov)
