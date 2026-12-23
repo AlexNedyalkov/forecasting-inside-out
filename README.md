@@ -8,9 +8,9 @@ These are small-scale tests, not reproductions. Each notebook says what it chang
 
 | Notebook | Paper or model | Post |
 |---|---|---|
-| [Zero-shot forecasting by simulation alone](notebooks/2026-01/01_sarsim0_zero_shot_by_simulation.ipynb) | [arXiv 2601.00970](https://arxiv.org/abs/2601.00970) | January 2026 |
-| [Diversified inference scaling](notebooks/2026-01/02_diversified_inference_scaling.ipynb) | [arXiv 2601.17376](https://arxiv.org/abs/2601.17376) | January 2026 |
-| [Electricity prices: hybrid, online learning and BOA](notebooks/2026-01/03_epf_hybrid_online_boa.ipynb) | [arXiv 2601.02856](https://arxiv.org/abs/2601.02856) | January 2026 |
+| [Zero-shot forecasting by simulation alone](notebooks/2026-01/01_sarsim0_zero_shot_by_simulation.ipynb) | [arXiv 2601.00970](https://arxiv.org/abs/2601.00970) | [January 2026](https://forecastinginsideout.substack.com/p/january-2026-the-month-forecasters) |
+| [Diversified inference scaling](notebooks/2026-01/02_diversified_inference_scaling.ipynb) | [arXiv 2601.17376](https://arxiv.org/abs/2601.17376) | [January 2026](https://forecastinginsideout.substack.com/p/january-2026-the-month-forecasters) |
+| [Electricity prices: hybrid, online learning and BOA](notebooks/2026-01/03_epf_hybrid_online_boa.ipynb) | [arXiv 2601.02856](https://arxiv.org/abs/2601.02856) | [January 2026](https://forecastinginsideout.substack.com/p/january-2026-the-month-forecasters) |
 | [Chronos-3 from the inside out](notebooks/chronos-3/chronos3_from_the_inside_out.ipynb) | [amazon/chronos-3-base](https://huggingface.co/amazon/chronos-3-base) | [Medium deep dive](https://medium.com/@alexnedyalkov/chronos-3-from-the-inside-out-how-a-sentence-steers-a-forecaster-211ea554df65) |
 | [Statement order test](notebooks/chronos-3/tests/statement_order_test.py) | Chronos-3 text input | Same article, "Does more text hurt?" |
 
