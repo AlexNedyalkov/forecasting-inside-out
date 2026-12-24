@@ -3,6 +3,10 @@ data/*.csv
 data/*.parquet
 data/*.tmp
 
+# Notebook downloads and caches: Reverso code and weights, cached forecasts
+_reverso/
+_cache/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -158,6 +162,7 @@ activemq-data/
 .env
 .envrc
 .venv
+.venv-*/
 env/
 venv/
 ENV/

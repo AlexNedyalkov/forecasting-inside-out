@@ -12,6 +12,11 @@ The data is not stored in this repository. It is downloaded from the original pu
   for day-ahead electricity prices", Zenodo, https://doi.org/10.5281/zenodo.4624805
   (file DE.csv, also used by the epftoolbox library).
 
+- epf_BE.csv: Belgian day-ahead electricity prices with day-ahead forecasts of France's
+  generation and France's system load, hourly, 2011-01-09 to 2016-12-31. Same source
+  (file BE.csv); the benchmark uses French forecasts because Belgian prices follow the
+  French market closely.
+
 - m4_hourly.parquet: the 414 hourly series of the M4 forecasting competition, in the
   format of Amazon's Chronos datasets collection on Hugging Face:
   https://huggingface.co/datasets/autogluon/chronos_datasets (subset "m4_hourly").
@@ -23,27 +28,30 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent
 
-EPF_URL = "https://zenodo.org/records/4624805/files/DE.csv"
-EPF_FILE = DATA / "epf_DE.csv"
-EPF_COLUMNS = ["Price", "Ampirion Load Forecast", "PV+Wind Forecast"]
+EPF_URL = "https://zenodo.org/records/4624805/files/{market}.csv"
+EPF_COLUMNS = {
+    "DE": ["Price", "Ampirion Load Forecast", "PV+Wind Forecast"],
+    "BE": ["Prices", "Generation forecast", "System load forecast"],
+}
 
 M4_FILE = DATA / "m4_hourly.parquet"
 M4_COLUMNS = {"id", "timestamp", "target"}
 
 
-def download_epf():
-    if EPF_FILE.exists():
-        print(f"{EPF_FILE.name}: already present, skipped")
+def download_epf(market):
+    file = DATA / f"epf_{market}.csv"
+    if file.exists():
+        print(f"{file.name}: already present, skipped")
         return
-    print(f"{EPF_FILE.name}: downloading from Zenodo ...")
-    tmp = EPF_FILE.with_suffix(".tmp")
-    urllib.request.urlretrieve(EPF_URL, tmp)
-    header = tmp.read_text(encoding="utf-8").splitlines()[0].split(",")
-    if header[1:] != EPF_COLUMNS:
+    print(f"{file.name}: downloading from Zenodo ...")
+    tmp = file.with_suffix(".tmp")
+    urllib.request.urlretrieve(EPF_URL.format(market=market), tmp)
+    header = [c.strip() for c in tmp.read_text(encoding="utf-8").splitlines()[0].split(",")]
+    if header[1:] != EPF_COLUMNS[market]:
         tmp.unlink()
-        sys.exit(f"{EPF_FILE.name}: unexpected columns {header}; expected {EPF_COLUMNS}")
-    tmp.rename(EPF_FILE)
-    print(f"{EPF_FILE.name}: saved, columns {EPF_COLUMNS}")
+        sys.exit(f"{file.name}: unexpected columns {header}; expected {EPF_COLUMNS[market]}")
+    tmp.rename(file)
+    print(f"{file.name}: saved, columns {EPF_COLUMNS[market]}")
 
 
 def download_m4():
@@ -64,5 +72,6 @@ def download_m4():
 
 
 if __name__ == "__main__":
-    download_epf()
+    download_epf("DE")
+    download_epf("BE")
     download_m4()

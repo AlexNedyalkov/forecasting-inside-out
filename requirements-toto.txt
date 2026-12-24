@@ -1,0 +1,13 @@
+# Separate environment for notebooks/2026-02/01_toto_vs_chronos2_german_prices.ipynb only.
+# toto-ts 0.2.0 needs torch 2.7 and transformers 4.52, which clash with chronos-forecasting 3.0 in requirements.txt.
+# Python 3.12. CPU-only PyTorch: pip install torch==2.7.0 --index-url https://download.pytorch.org/whl/cpu
+toto-ts==0.2.0
+chronos-forecasting==2.3.2
+torch==2.7.0
+transformers==4.52.1
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.15.3
+matplotlib==3.9.2
+jupyter==1.1.1
+ipykernel==7.4.0
