@@ -3,8 +3,9 @@ data/*.csv
 data/*.parquet
 data/*.tmp
 
-# Notebook downloads and caches: Reverso code and weights, cached forecasts
+# Notebook downloads and caches: Reverso and PatchTST-FM code, cached forecasts
 _reverso/
+_patchtst_fm/
 _cache/
 
 # Byte-compiled / optimized / DLL files
